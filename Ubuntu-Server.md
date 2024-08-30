@@ -127,6 +127,7 @@ H τελευταία έκδοση είναι η **Ubuntu 24.04.1 LTS**
 ## Cloudflare Tunnel στον Server μας
 ## PostgreSQL στον Server μας
 ## KCLI στον Server μας
+## Cluster με Server
 ## Docker στον Server μας
 
 **Πρώτα φροντίζουμε να είναι ενημερωμένο το σύστημα μας:**
