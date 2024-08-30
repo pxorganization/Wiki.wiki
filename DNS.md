@@ -1,3 +1,0 @@
-### DNS Records
-
-### DDNS Setup
