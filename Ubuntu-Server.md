@@ -119,4 +119,56 @@ H τελευταία έκδοση είναι η **Ubuntu 24.04.1 LTS**
 
 Η ώρα τώρα είναι ρυθμισμένη σωστά. **Current default time zone: 'Europe/Athens'**
 
-##Ορισμός τοπικής στατικής IP
+## Ορισμός τοπικής στατικής IP
+
+> Την τοπική στατική IP την χρειαζόμαστε ώστε να μην αλλάζει κάθε φορά που γίνεται κάποια μεταβολή στο Router και μας χαλάει τα Rules μας.
+
+**Για να ξεκινήσουμε θα πρέπει να εγκαταστήσουμε το NetTools:**
+
+`sudo apt install net-tools`
+
+**Πάμε στον φάκελο netplan:**
+
+`cd /etc/netplan`
+
+**Επεξεργαζόμαστε το αρχείο 01-netcfg.yaml ή 50-cloud-init.yaml**
+
+`sudo nano 01-netcfg.yaml`
+
+`sudo nano 50-cloud-init.yaml`
+
+**Το αρχείο θέλουμε να έχει την μορφή:**
+
+network:
+
+  version: 2
+
+  ethernets:
+
+    enp2s0:
+
+      dhcp4: no
+
+      addresses:
+
+        - 192.168.1.100/24
+
+      gateway4: 192.168.1.254
+
+      nameservers:
+
+        addresses:
+
+          - 8.8.8.8
+
+          - 8.8.4.4
+
+> Στο addresses βάζουμε την IP που θέλουμε μέσα από τις διαθέσιμες στο τοπικό δίκτυο.
+> Στο gateway4 βάζουμε τον χώρο των διαθέσιμων IP του δικτύου μας. 
+> Στα nameservers μπορούμε να χρησιμοποιήσουμε της google to primary και το backup.
+
+Τέλος εφαρμόζουμε τις αλλαγές με την εντολή:
+
+`netplan apply`
+
+
