@@ -72,7 +72,7 @@
 >
 > Dynu
 
-Εμείς έχουμε χρησιμοποιήσει το No-IP.
+**Εμείς έχουμε χρησιμοποιήσει το No-IP.**
 
 Δημιουργήσαμε λογαριασμό. Κάναμε δημιουργία Host name και δώσαμε ένα όνομα Host. Πχ test4.ddns.net.
 Αυτόματα μας δημιούργησε ένα Username και Password. Μας έδωσε επίσης το DDNS Key Hostname που για το NO-IP είναι `all.ddnskey.com`.
@@ -81,11 +81,52 @@
 
 Αυτό μπορεί να γίνει με δύο τρόπους:
 
-1. DUC --> Dynamic - Update - Client
+**1. DUC --> Dynamic - Update - Client**
+       
+> Το Dynamic Update Client εκτελείται στον υπολογιστή σας και ελέγχει συχνά για αλλαγή διεύθυνσης IP. Όταν εντοπιστεί διαφορετική διεύθυνση IP, το DUC ενημερώνει αυτόματα το όνομα κεντρικού υπολογιστή σας στη σωστή διεύθυνση IP. 
 
-       Το DUC παρέχει το NO-IP έχει διάφορες 
+**Το DUC που παρέχει το NO-IP έχει διάφορες παραλλαγές. Μπορεί να τρέχει σε linux ή σε window με GUI μορφή σαν εφαρμογή ή απλά να τρέχει σε ένα terminal από πίσω. Εμείς θέλουμε να το τρέχει ο Server μας.**
 
-2. Router DDNS
+**Λήψη και εγκατάσταση του Linux DUC στο terminal.**
+
+`wget --content-disposition https://www.noip.com/download/linux/latest`
+
+`tar xf noip-duc_3.1.1.tar.gz`
+
+`cd /home/$USER/noip-duc_3.1.1/binaries && sudo apt install ./noip-duc_3.1.1_amd64.deb`
+
+Μόλις εγκατασταθεί, τρέχουμε `noip-duc` για να ξεκινήσει.
+
+Με το `noip-duc --help` μπορούμε να δούμε τις διαθέσιμες εντολές.
+
+Για να συνδεθούμε και να στέλνει ενημερώσεις χρησιμοποιώντας το DDNS key γράφουμε την εντολή:
+
+`noip-duc -g all.ddnskey.com --username <DDNS Key Username> --password <DDNS Key Password>`
+
+**Τώρα τρέχει κανονικά και ψάχνει κάθε 5 λεπτά για αλλαγή στην IP.**
+
+**2. Router DDNS**
+
+> Τα περισσότερα router αν όχι όλα παρέχουν την υπηρεσία του αντίστοιχου DUC.
+> Συνδεόμαστε στο User Interface του router μας.
+
+**Στην καρτέλα Internet θα βρούμε την επιλογή DDNS. Από εκεί έχει τις εξής επιλογές:**
+
+**Provider URL:** βάζουμε το url του παρόχου DDNS που επιλέξαμε πχ [http://www.no-ip.com](http://www.no-ip.com)
+
+**Username:** Το username που μας δημιούργησε ο DDNS πάροχος
+
+**Password:** Το password που μας δημιούργησε ο DDNS πάροχος
+
+**Hostname:** Το DDNS KEY που μας δόθηκε από τον πάροχο πχ all.ddnskey.com
+
+**Πατάμε apply και η IP μας θα ανανεώνεται αυτόματα σε κάθε αλλαγή.**
+
+
+
+
+
+
 
 
 
