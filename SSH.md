@@ -52,7 +52,7 @@
 
 **Αν έχουμε αλλάξει το port που δουλεύει το ssh:**
 
-**ssh username@public_ip -p port**
+`ssh username@public_ip -p port`
 
 **Στο username βάζουμε το username που χρησιμοποιούμε για την σύνδεση του Server και στο publi_ip την δημόσια IP που έχει ο Server.**
 
