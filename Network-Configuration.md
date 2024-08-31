@@ -122,6 +122,10 @@
 
 **Πατάμε apply και η IP μας θα ανανεώνεται αυτόματα σε κάθε αλλαγή.**
 
+**Στον Server μας θα μπορούμε αντί για την public_ip μας να συνδεόμαστε με το domain μας.**
+
+`ssh server_login_username@test4.ddns.net -p port`
+
 
 
 
