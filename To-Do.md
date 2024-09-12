@@ -9,6 +9,14 @@
 ## Rest API Στον σερβερ μας
 #### Node.JS και Express.JS Στον σερβερ μας
 
+sudo apt update - This command will refresh the local package index;
+
+sudo apt install nodejs - The command will install Node.js automatically;
+
+node -v - This command will show you the version of the currently installed Node.js. If you receive an output that shows the version the installation was successful;
+
+sudo apt install npm - This will install NPM on the server. We recommend you install it now, even if you may not need it immediately.
+
 
 * Nodemon is a tool that helps develop node.js based applications by automatically restarting the node application when file changes in the directory are detected.
 
