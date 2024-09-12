@@ -19,6 +19,8 @@ sudo apt install npm - This will install NPM on the server. We recommend you ins
 
 ## Δημιουργια Systemmd service
 
+**ΑΡΧΕΙΟ ΩΣΤΕ ΝΑ ΕΚΚΙΝΕΙ ΤΟ NODEJS SCRIPT ΑΥΤΟΜΑΤΑ ΣΕ ΚΑΘΕ ΕΚΚΙΝΗΣΗ ΤΟΥ SERVER**
+
 **Δημιούργησε ένα νέο αρχείο service, π.χ. myserver.service, στο φάκελο /etc/systemd/system/**
 
 `sudo nano /etc/systemd/system/myserver.service`
