@@ -33,19 +33,19 @@ sudo apt install npm - This will install NPM on the server. We recommend you ins
 >
 > [Service]
 >
-> ExecStart=/usr/bin/node /home/your-user/first/index.js
+> ExecStart=/usr/bin/node /home/first/index.js
 >
 > Restart=always
 >
-> User=your-user
+> User=your-user   <-- ubuntu
 >
-> Group=your-user
+> Group=your-user    <-- ubuntu
 >
 > Environment=PATH=/usr/bin:/usr/local/bin
 >
 > Environment=NODE_ENV=production
 >
-> WorkingDirectory=/home/your-user/first
+> WorkingDirectory=/home/first
 >
 > [Install]
 >
@@ -60,6 +60,19 @@ sudo apt install npm - This will install NPM on the server. We recommend you ins
 `sudo systemctl enable myserver`
 
 `sudo systemctl start myserver`
+
+**Επαναφόρτωση των υπηρεσιών systemd και επανεκκίνηση του service:**
+**Τρέξε τις παρακάτω εντολές:**
+
+
+`sudo systemctl daemon-reload`
+
+`sudo systemctl restart nodejs1st`
+
+**Έλεγχος της κατάστασης:**
+**Επιβεβαίωσε αν το service ξεκίνησε κανονικά:**
+
+`sudo systemctl status nodejs1st`
 
 _________________________________________________________________________________________________________
 
