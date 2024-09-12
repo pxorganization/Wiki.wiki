@@ -20,6 +20,6 @@
 
 `sudo usermod -aG docker $USER`
 
-**Καλό είναι να γίνει και ένα restart του Server: **
+> **_NOTE:_** Καλό είναι να γίνει και ένα restart του Server:
 
 `sudo reboot`  
