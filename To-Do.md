@@ -74,6 +74,10 @@ sudo apt install npm - This will install NPM on the server. We recommend you ins
 
 `sudo systemctl status nodejs1st`
 
+**Δες τα logs για περισσότερες πληροφορίες: Για να δεις τα logs του συγκεκριμένου service, μπορείς να χρησιμοποιήσεις την εντολή:**
+
+`sudo journalctl -u myserver`
+
 _________________________________________________________________________________________________________
 
 
