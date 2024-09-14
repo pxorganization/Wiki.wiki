@@ -5,20 +5,12 @@
 ## PostgreSQL στον Server μας
 ## KCLI στον Server μας
 
-**KCLI **
-
-INFO
-
-CPU INFO: `cat /proc/cpuinfo` 
-RAM INFO: `free -m` 
-
---------------------------------
+**KCLI**
 
 `sudo pip3 install bpytop`
 
 bpytop
 
-------------------------------
 
 **Download rep:**
 
