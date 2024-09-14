@@ -98,6 +98,28 @@ H τελευταία έκδοση είναι η **Ubuntu 24.04.1 LTS**
 
 `sudo apt-get install -y apt-transport-https ca-certificates curl`
 
+**INFO**
+
+CPU INFO: `cat /proc/cpuinfo` 
+
+RAM INFO: `free -m` 
+
+**Δημιουργία φακέλου:**
+
+`sudo mkdir name `
+
+**Διαγραφή φακέλου:**
+
+`sudo rm -r name`
+
+**Δημιουργία αρχείου με txt:**
+
+`sudo nano name.txt/js/py/html.css etc`
+
+**Διαγραφή αρχείου:**
+
+`sudo rm name`
+
 ## Ώρα στον Server
 
 Για να δούμε την τρέχουσα ώρα που έχει ο Server χρησιμοποιούμε την εντολή:
@@ -210,9 +232,3 @@ network:
 Reset των ρυθμίσεων του firewall `sudo ufw reset`
 
 Πληροφορίες για την έκδοση του firewall `sudo ufw version`
-
-**INFO**
-
-**CPU INFO:** `cat /proc/cpuinfo` 
-
-**RAM INFO:** `free -m` 
