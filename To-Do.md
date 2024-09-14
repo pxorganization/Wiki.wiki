@@ -4,6 +4,63 @@
 ## Cloudflare Tunnel στον Server μας
 ## PostgreSQL στον Server μας
 ## KCLI στον Server μας
+
+KCLI 
+
+cat /proc/cpuinfo #cpu
+free -m # gia ram
+--------------------------------
+sudo pip3 install bpytop
+bpytop
+------------------------------
+
+curl -s https://raw.githubusercontent.com/karmab/kcli/main/install.sh | bash
+
+sudo apt install -y qemu-kvm virt-manager libvirt-daemon-system virtinst libvirt-clients bridge-utils
+
+sudo systemctl enable --now libvirtd
+sudo systemctl start libvirtd
+
+sudo systemctl status libvirtd
+
+sudo usermod -aG kvm $USER
+sudo usermod -aG libvirt $USER
+
+
+
+reate a Ubuntu VM
+Download an Ubuntu 22.04 Image:
+
+
+---kcli download image ubuntu2204
+
+
+
+This command downloads an Ubuntu 22.04 image that can be used for creating virtual machines.
+
+Create a Virtual Machine:
+
+----kcli create vm -i ubuntu2204 myvm
+
+This command creates a virtual machine named 'myvm' using the Ubuntu 22.04 image.
+
+List Virtual Machines:
+-----kcli list vm
+Lists the virtual machines, including the newly created 'myvm'.
+
+SSH into the Virtual Machine:
+----kcli ssh myvm
+This command allows you to SSH into the 'myvm' virtual machine.
+
+DELETE
+sudo kcli delete vm myvm -y
+
+Images list
+sudo kcli list images
+
+Network vms list
+sudo kcli list networks
+
 ## Cluster με Server
 
 ## Rest API Στον σερβερ μας
