@@ -210,3 +210,9 @@ network:
 Reset των ρυθμίσεων του firewall `sudo ufw reset`
 
 Πληροφορίες για την έκδοση του firewall `sudo ufw version`
+
+**INFO**
+
+**CPU INFO:** `cat /proc/cpuinfo` 
+
+**RAM INFO:** `free -m` 
