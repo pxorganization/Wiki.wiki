@@ -5,61 +5,82 @@
 ## PostgreSQL στον Server μας
 ## KCLI στον Server μας
 
-KCLI 
+**KCLI **
 
-cat /proc/cpuinfo #cpu
-free -m # gia ram
+INFO
+
+CPU INFO: `cat /proc/cpuinfo` 
+RAM INFO: `free -m` 
+
 --------------------------------
-sudo pip3 install bpytop
+
+`sudo pip3 install bpytop`
+
 bpytop
+
 ------------------------------
 
-curl -s https://raw.githubusercontent.com/karmab/kcli/main/install.sh | bash
+**Download rep:**
 
-sudo apt install -y qemu-kvm virt-manager libvirt-daemon-system virtinst libvirt-clients bridge-utils
+`curl -s https://raw.githubusercontent.com/karmab/kcli/main/install.sh | bash`
 
-sudo systemctl enable --now libvirtd
-sudo systemctl start libvirtd
+**Install rep:**
 
-sudo systemctl status libvirtd
+`sudo apt install -y qemu-kvm virt-manager libvirt-daemon-system virtinst libvirt-clients bridge-utils`
 
-sudo usermod -aG kvm $USER
-sudo usermod -aG libvirt $USER
+**Enable and Start:**
 
+`sudo systemctl enable --now libvirtd`
 
+`sudo systemctl start libvirtd`
 
-reate a Ubuntu VM
-Download an Ubuntu 22.04 Image:
+**Status:**
 
+`sudo systemctl status libvirtd`
 
----kcli download image ubuntu2204
+**Δικαιώματα χρήστη ?? Θέλει μελέτη (Δεν δουλεύει)**
 
+`sudo usermod -aG kvm $USER`
 
+`sudo usermod -aG libvirt $USER`
 
-This command downloads an Ubuntu 22.04 image that can be used for creating virtual machines.
+**Create a Ubuntu VM**
 
-Create a Virtual Machine:
+> Download an Ubuntu 22.04 Image:
 
-----kcli create vm -i ubuntu2204 myvm
+`---kcli download image ubuntu2204`
 
-This command creates a virtual machine named 'myvm' using the Ubuntu 22.04 image.
+> This command downloads an Ubuntu 22.04 image that can be used for creating virtual machines.
 
-List Virtual Machines:
------kcli list vm
-Lists the virtual machines, including the newly created 'myvm'.
+**Create a Virtual Machine:**
 
-SSH into the Virtual Machine:
-----kcli ssh myvm
-This command allows you to SSH into the 'myvm' virtual machine.
+`----kcli create vm -i ubuntu2204 myvm`
 
-DELETE
-sudo kcli delete vm myvm -y
+> This command creates a virtual machine named 'myvm' using the Ubuntu 22.04 image.
 
-Images list
-sudo kcli list images
+**List Virtual Machines:**
 
-Network vms list
-sudo kcli list networks
+`-----kcli list vm`
+
+> Lists the virtual machines.
+
+**SSH into the Virtual Machine:**
+
+`----kcli ssh myvm`
+
+> This command allows you to SSH into the 'myvm' virtual machine.
+
+**DELETE vm**
+
+`sudo kcli delete vm myvm -y`
+
+**View images list**
+
+`sudo kcli list images`
+
+**View network vm list**
+
+`sudo kcli list networks`
 
 ## Cluster με Server
 
