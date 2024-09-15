@@ -103,6 +103,13 @@
 
 **git merge:** Συνένωση κλάδων.
 
+> You can use `git remote -v` to list the remote repositories linked to your local clone.
+>
+> To see which user is accessing github via terminal you could try SSH
+>
+> `ssh -T git@github.com`
+>
+> You can see the current configurations, including username, with `git config -l`
 
 
 
