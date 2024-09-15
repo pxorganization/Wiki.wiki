@@ -127,8 +127,51 @@
 
 `git push -u origin main` pushes the code to GitHub. The -u flag creates a tracking reference for the branch, and origin main puts the code in the main branch.
 
+**Για authentication με https στο gitub**
+
 > Create Personal Access Token on GitHub
 > From your GitHub account, go to Settings → Developer Settings → Personal Access Token → Tokens (classic) → Generate New Token (Give your password) → Fillup the form → click Generate token → Copy the generated Token, it will be something like ghp_sFhFsSHhTzMDreGRLjmks4Tzuzgthdvfsrta
+
+**Για authentication με ssh key στο gitub**
+
+Πρώτα, έλεγξε αν έχεις ήδη ένα SSH κλειδί στη δημιουργία του λογαριασμού σου:
+
+`ls -al ~/.ssh`
+
+Αυτή η εντολή θα σου δείξει όλα τα αρχεία στον φάκελο ~/.ssh. Αναζήτησε αρχεία με ονόματα όπως id_rsa και id_rsa.pub. Το .pub είναι το δημόσιο κλειδί, το οποίο πρέπει να προσθέσεις στο GitHub.
+
+**Δημιουργία SSH Κλειδιού (Αν Δεν Υπάρχει)**
+
+`ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
+
+Προσθήκη του SSH Κλειδιού στον SSH Agent
+
+`eval "$(ssh-agent -s)"`
+
+`ssh-add ~/.ssh/id_rsa`
+
+**Προσθήκη του SSH Κλειδιού στον Λογαριασμό GitHub**
+
+Αντέγραψε το Δημόσιο Κλειδί: `cat ~/.ssh/id_rsa.pub`
+
+**Προσθήκη στο GitHub:**
+
+> Πήγαινε στο GitHub, στις Settings του λογαριασμού σου.
+> Πήγαινε στην ενότητα SSH and GPG keys.
+> Πάτησε New SSH key, επικόλλησε το δημόσιο κλειδί
+
+**Δοκιμή της Σύνδεσης. Μπορείς να δοκιμάσεις αν το SSH κλειδί δουλεύει με την εντολή:**
+
+`ssh -T git@github.com`
+
+Χρήστος: Το πρόβλημα λύθηκε.
+
+
+
+
+
+
+
 
 
 
