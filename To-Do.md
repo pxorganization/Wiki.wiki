@@ -35,6 +35,12 @@
 
 `git config --global user.email email`
 
+**Έλεγχος αν έχουν οριστεί το όνομα και το email σωστά:**
+
+`git config user.name`
+
+`git config user.email`
+
 **Δημιουργία ενός φακέλου για το project σου:**
 
 `mkdir my-first-git-repo`
