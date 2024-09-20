@@ -1,7 +1,7 @@
 ## Apache στον Server μας
 ## Scripting στον Server μας
 ## Zerotier στον Server μας
-
+## WinSCP
 ## Cloudflare Tunnel στον Server μας
 ## PostgreSQL στον Server μας
 
