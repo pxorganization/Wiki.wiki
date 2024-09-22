@@ -115,3 +115,23 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 >
 >     **restart: unless-stopped**
 
+
+***
+
+**Χρήση της εντολής docker exec για να μπούμε στο container**
+
+`-it` **σημαίνει interactive mode και επιτρέπει την αλληλεπίδραση με το terminal του container**
+
+`docker exec -it <container_name_or_id> /bin/bash`
+
+**ή**
+
+`docker exec -it <container_name_or_id> /bin/sh`
+
+> **Χρηση εντολών terminal κανονικά**
+
+**Για έξοδο:**
+
+`exit`
+
+
