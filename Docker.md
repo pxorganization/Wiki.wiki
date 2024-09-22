@@ -134,4 +134,152 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 `exit`
 
+***
+
+**Δημιουργία διαφορετικών Docker containers για να τρέχουν ιστοσελίδες με nginx**
+
+**Δημιουργία φακέλων για τις ιστοσελίδες**
+**Πχ στο home για να φαίνονται καθαρά:**
+
+`mkdir -p home/site1 home/site2`
+
+**Για κάθε ιστοσελίδα, θα χρειαστούμε ένα Dockerfile που θα χρησιμοποιεί τον Nginx.**
+
+`sudo nano /home/site1/Dockerfile`
+
+`sudo nano /home/site2/Dockerfile`
+
+**Με περιεχόμενο:**
+
+#site1(..site2..)/Dockerfile
+
+FROM nginx:latest
+
+COPY . /usr/share/nginx/html
+
+**Αυτά τα Dockerfile θα αντιγράψουν τα περιεχόμενα των φακέλων site1 και site2 μέσα στον Nginx για να τα δημοσιεύσει.**
+
+> Η αναφορά στο ίδιο path (/usr/share/nginx/html) στα δύο Dockerfile οφείλεται στο γεγονός ότι αυτό είναι το προεπιλεγμένο path στον Nginx όπου αποθηκεύονται τα αρχεία της ιστοσελίδας. Ο Nginx ψάχνει για αρχεία HTML σε αυτόν τον κατάλογο για να τα σερβίρει στους επισκέπτες της ιστοσελίδας.
+>
+> Παρά το γεγονός ότι τα δύο Dockerfiles χρησιμοποιούν το ίδιο path μέσα στο container, στην πραγματικότητα κάθε container είναι εντελώς απομονωμένο από τα υπόλοιπα. Αυτό σημαίνει ότι τα αρχεία του site1 και του site2 δεν "συγκρούονται" γιατί βρίσκονται σε διαφορετικά containers.
+
+`COPY . /usr/share/nginx/html`: Αυτή η εντολή παίρνει τα αρχεία από τον τοπικό φάκελο του project (δηλ. του site1 ή site2) και τα αντιγράφει μέσα στο container, στο φάκελο όπου ο Nginx περιμένει τα αρχεία της ιστοσελίδας.
+
+**Κάθε container έχει το δικό του απομονωμένο σύστημα αρχείων, οπότε αν και χρησιμοποιείς το ίδιο path, τα αρχεία του site1 δεν επηρεάζουν το site2.**
+
+**Δημιουργία image για κάθε site - στον φάκελο κάθε site**
+
+Site1:
+
+`cd ~/site1`
+
+`docker build -t site1-image .`
+
+Site2:
+
+`cd ~/site2`
+
+`docker build -t site2-image .`
+
+### **Ρύθμιση Reverse Proxy με Nginx**
+
+Τώρα που τα 2 containers τρέχουν στις θύρες 8081, 8082, μπορούμε να ρυθμίσουμε ένα Nginx reverse proxy για να διαχειρίζεται τα αιτήματα στο DOMAIN μας.
+
+Εγκαθιστούμε Nginx στον server σου αν δεν το έχουμε:
+
+`sudo apt install nginx` 
+
+Ανοίγουμε το αρχείο ρυθμίσεων για το Nginx:
+
+`sudo nano /etc/nginx/sites-available/default`
+
+Προσθέτουμε τις παρακάτω γραμμές για τα site:
+
+server {
+    listen 80;
+    server_name site1.ubser04.gr;
+
+    location / {
+        proxy_pass http://localhost:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+server {
+    listen 80;
+    server_name site2.ubser04.gr;
+
+    location / {
+        proxy_pass http://localhost:8082;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+
+**Έλεγχος του Nginx configuration:**
+
+`sudo nginx -t`
+
+**Επανεκκίνηση του Nginx:**
+
+`sudo systemctl restart nginx`
+
+### Docker Compose
+
+Για να διαχειριζόμαστε και να εκκινούμε όλα τα containers αυτόματα όταν ξεκινά ο server. Το αρχείο docker-compose.yml χρησιμοποιείται για να περιγράψουμε πώς πρέπει να εκκινούν τα containers, ποια volumes να χρησιμοποιούν, ποια ports να εκθέτουν, κτλ.
+
+* Είναι ένα αρχείο YAML που περιέχει όλες τις ρυθμίσεις για πολλαπλά containers.
+
+* Με αυτό το αρχείο μπορούμε να διαχειριστούμε πολλά containers μαζί.
+
+* Όταν χρησιμοποιούμε το Docker Compose, δεν χρειάζεται να ξεκινάμε χειροκίνητα κάθε container ή να φτιάχνουμε systemd services. Το Docker Compose το χειρίζεται μόνο του.
+
+**Δημιουργούμε το αρχείο docker-compose.yml: Μέσα στον φάκελο που βρίσκονται τα sites.**
+
+`sudo nano /home/docker-compose.yml`
+
+**Έχει περιεχόμενο:**
+
+services:
+site1:
+image: site1-image
+container_name: site1-container
+restart: always
+ports:
+- "8081:80"
+volumes:
+- /home/sites_docker/site1:/usr/share/nginx/html
+
+site2:
+image: site2-image
+container_name: site2-container
+restart: always
+ports:
+- "8082:80"
+volumes:
+- /home/sites_docker/site2:/usr/share/nginx/html
+
+**Τι κάνει το κάθε κομμάτι:**
+
+* version: Η έκδοση του Docker Compose (εδώ η έκδοση 3).
+* services: Τα containers που θέλεις να τρέχουν. Κάθε container ορίζεται με ένα μοναδικό όνομα.
+* image: Το Docker image που θα χρησιμοποιηθεί για το κάθε container.
+* container_name: Το όνομα του container.
+* restart: always: Αυτό επιτρέπει στο container να ξεκινάει αυτόματα κάθε φορά που ξεκινά ο server.
+* ports: Χαρτογραφεί την πόρτα του container στην πόρτα του server (π.χ., 8081:80).
+* volumes: Χρησιμοποιείται για να συνδέσεις έναν φάκελο από το σύστημα αρχείων του server με έναν φάκελο μέσα στο container.
+
+Αφού είναι έτοιμο μπορούμε να ενεργοποιήσουμε τα containers χρησιμοποιώντας:
+
+`docker-compose up -d`
+
+**Έλεγχος κατάστασης:**
+
+`docker-compose ps`
+
 
