@@ -75,3 +75,43 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 **Μπορείς να παρακολουθείς τη χρήση πόρων (CPU, μνήμη, δίσκο) από τα containers σου με την εντολή:**
 
 `docker stats`
+
+
+***
+
+**Restart Policies:**
+
+> **no: Το container δεν θα επανεκκινείται ποτέ αυτόματα (default).**
+>
+> **always: Το container θα επανεκκινείται πάντα, ακόμη και αν τερματίζεται με σφάλμα.**
+>
+> **on-failure: Το container θα επανεκκινείται μόνο αν τερματιστεί λόγω σφάλματος.**
+>
+> **unless-stopped: Το container θα επανεκκινείται πάντα εκτός αν το σταματήσεις χειροκίνητα.**
+
+**Ρύθμιση αυτόματης επανεκκίνησης**
+
+`docker run -d --restart unless-stopped -p port:port --name my-docker-name my-docker-image`
+
+**Αν θέλουμε να το εφαρμόσουμε σε ένα ήδη ενεργό container**
+
+`docker update --restart unless-stopped <container_name_or_id>`
+
+**Docker Compose και αυτόματη επανεκκίνηση**
+
+`docker-compose.yml`
+
+> **version: '3'**
+>
+> **services:**
+>
+>   **api:**
+>
+>     **image: my-docker-image**
+>
+>     **ports:**
+>
+>       **- "port:port"**
+>
+>     **restart: unless-stopped**
+
