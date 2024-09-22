@@ -60,6 +60,8 @@
 
 Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
+Μπορούν να χρησιμοποιηθούν με την εντολή: `docker pull`
+
 ***
 
 * **Εκκίνηση container:** `docker start <container_name_or_id>`
