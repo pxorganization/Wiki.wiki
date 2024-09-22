@@ -56,6 +56,11 @@
 
 ***
 
+**Τα containers δημιουργούνται από (images). Μπορούμε να βρούμε έτοιμες εικόνες στο Docker Hub ή να δημιουργήσουμε δικές μας.**
+
+Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
+
+***
 
 * **Εκκίνηση container:** `docker start <container_name_or_id>`
 
@@ -65,4 +70,6 @@
 
 * **Διαγραφή εικόνας:** `docker rmi <image_name_or_id>`
 
+**Μπορείς να παρακολουθείς τη χρήση πόρων (CPU, μνήμη, δίσκο) από τα containers σου με την εντολή:**
 
+`docker stats`
