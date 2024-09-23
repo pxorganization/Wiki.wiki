@@ -124,6 +124,8 @@
 
 `git push -u origin main` pushes the code to GitHub. The -u flag creates a tracking reference for the branch, and origin main puts the code in the main branch.
 
+## Authentication
+
 **Για authentication με https στο gitub**
 
 > Create Personal Access Token on GitHub
