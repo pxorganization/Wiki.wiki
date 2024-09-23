@@ -54,6 +54,9 @@
 
 * **Λίστα εικόνων Docker:** `docker images`
 
+* **Παρακολούθηση logs:** `docker logs -f <container_name>`
+
+
 ***
 
 **Τα containers δημιουργούνται από (images). Μπορούμε να βρούμε έτοιμες εικόνες στο Docker Hub ή να δημιουργήσουμε δικές μας.**
@@ -79,7 +82,7 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 ***
 
-**Restart Policies:**
+### **Restart Policies:**
 
 > **no: Το container δεν θα επανεκκινείται ποτέ αυτόματα (default).**
 >
@@ -118,7 +121,7 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 ***
 
-**Χρήση της εντολής docker exec για να μπούμε στο container**
+### **Χρήση της εντολής docker exec για να μπούμε στο container**
 
 `-it` **σημαίνει interactive mode και επιτρέπει την αλληλεπίδραση με το terminal του container**
 
@@ -136,7 +139,7 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 ***
 
-### Δημιουργία διαφορετικών Docker containers για να τρέχουν ιστοσελίδες με nginx
+## Δημιουργία διαφορετικών Docker containers για να τρέχουν ιστοσελίδες με nginx
 
 **Δημιουργία φακέλων για τις ιστοσελίδες**
 **Πχ στο home για να φαίνονται καθαρά:**
@@ -181,7 +184,7 @@ Site2:
 
 `docker build -t site2-image .`
 
-### **Ρύθμιση Reverse Proxy με Nginx**
+## **Ρύθμιση Reverse Proxy με Nginx**
 
 Τώρα που τα 2 containers τρέχουν στις θύρες 8081, 8082, μπορούμε να ρυθμίσουμε ένα Nginx reverse proxy για να διαχειρίζεται τα αιτήματα στο DOMAIN μας.
 
@@ -229,7 +232,7 @@ server {
 
 `sudo systemctl restart nginx`
 
-### Docker Compose
+## Docker Compose
 
 Για να διαχειριζόμαστε και να εκκινούμε όλα τα containers αυτόματα όταν ξεκινά ο server. Το αρχείο docker-compose.yml χρησιμοποιείται για να περιγράψουμε πώς πρέπει να εκκινούν τα containers, ποια volumes να χρησιμοποιούν, ποια ports να εκθέτουν, κτλ.
 
@@ -281,5 +284,58 @@ volumes:
 **Έλεγχος κατάστασης:**
 
 `docker-compose ps`
+
+
+***
+
+## Export του container και μεταφορά
+
+### **Εξαγωγή του Image δημιουργώντας αρχείο .tar Πχ για site1:**
+
+`docker save -o site1-image.tar site1-image`
+
+**Μεταφορά του αρχείου στον νέο server: Αντιγράφουμε το αρχείο .tar στο νέο περιβάλλον ίσως με scp.**
+
+**Φόρτωση του image στο νέο περιβάλλον:**
+
+`docker load -i site1-image.tar`
+
+**Εκκίνηση του container στο νέο περιβάλλον:**
+
+`docker run -d -p 8081:80 --name site1-container site1-image`
+
+### Μεταφορά μέσω Docker Hub
+
+Μπορούμε να κάνουμε push το image στο Docker Hub και να το τραβήξουμε σε οποιονδήποτε άλλο server.
+
+**Push στο Docker Hub κάνουμε login στο Docker Hub:
+
+`docker login`
+
+> USING WEB-BASED LOGIN
+> To sign in with credentials on the command line, use 'docker login -u <username>'
+>
+> Your one-time device confirmation code is: ΧΧΧΧ-ΧΧΧΧ
+> Press ENTER to open your browser or submit your device code here: https://login.docker.com/activate
+>
+> Waiting for authentication in the browser…
+
+**Ανοίγουμε τον σύνδεσμο, συνδεόμαστε στον λογαριασμό μας και βάζουμε τον 8ψηφιο μοναδικό κωδικό που μας δίνει το terminal.**
+
+**Κάνουμε tag το image με το Docker Hub username μας:**
+
+`docker tag site1-image your_dockerhub_username/site1-image`
+
+**Κάνουμε push το image:**
+
+`docker push your_dockerhub_username/site1-image`
+
+**Pull από τον νέο server: Στον νέο server, μπορούμε να τραβήξουμε το image και να τρέξουμε το container:**
+
+`docker pull your_dockerhub_username/site1-image`
+
+**Τρέχουμε με:**
+
+`docker run -d -p 8081:80 --name site1-container your_dockerhub_username/site1-image`
 
 
