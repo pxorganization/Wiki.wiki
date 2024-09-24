@@ -159,3 +159,7 @@ server {
 
 }
 ~~~
+
+Για διαγραφή πιστοποιητικού:
+
+`sudo certbot delete --cert-name database.ubser04.gr`
