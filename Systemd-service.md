@@ -7,31 +7,31 @@
 `sudo nano /etc/systemd/system/myserver.service`
 
 **Προσθήκη του παρακάτω περιεχομένου ΣΤΟ ΑΡΧΕΙΟ ΠΟΥ ΦΤΙΑΞΑΜΕ:**
+~~~
+[Unit]
 
-> [Unit]
->
-> Description=Node.js Server
->
-> [Service]
->
-> ExecStart=/usr/bin/node /home/first/index.js
->
-> Restart=always
->
-> User=your-user   <-- ubuntu
->
-> Group=your-user    <-- ubuntu
->
-> Environment=PATH=/usr/bin:/usr/local/bin
->
-> Environment=NODE_ENV=production
->
-> WorkingDirectory=/home/first
->
-> [Install]
->
-> WantedBy=multi-user.target
+Description=Node.js Server
 
+[Service]
+
+ExecStart=/usr/bin/node /home/first/index.js
+
+Restart=always
+
+User=your-user   <-- ubuntu
+
+Group=your-user    <-- ubuntu
+
+Environment=PATH=/usr/bin:/usr/local/bin
+
+Environment=NODE_ENV=production
+
+WorkingDirectory=/home/first
+
+[Install]
+
+WantedBy=multi-user.target
+~~~
 
 **Ενεργοποίηση του service:**
 
@@ -45,11 +45,10 @@
 **Επαναφόρτωση των υπηρεσιών systemd και επανεκκίνηση του service:**
 **Τρέξε τις παρακάτω εντολές:**
 
-
-`sudo systemctl daemon-reload`
-
-`sudo systemctl restart nodejs1st`
-
+~~~
+sudo systemctl daemon-reload
+sudo systemctl restart nodejs1st
+~~~
 **Έλεγχος της κατάστασης:**
 **Επιβεβαίωσε αν το service ξεκίνησε κανονικά:**
 
