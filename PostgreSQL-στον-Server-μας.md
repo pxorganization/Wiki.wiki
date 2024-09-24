@@ -1,5 +1,3 @@
-**PostgreSQL στον Server μας**
-
 ## PostgreSQL σε Docker Container
 
 Πρέπει να δημιουργήσουμε ένα Docker Compose αρχείο που περιλαμβάνει την τελευταία έκδοση του PostgreSQL και volumes για την αποθήκευση των δεδομένων:
