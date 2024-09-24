@@ -25,30 +25,9 @@ volumes:
 
 Δημιουργούμε ένα volume (pgdata) για να αποθηκεύουμε μόνιμα τα δεδομένα της βάσης στον φάκελο `/var/lib/postgresql/data`
 
+***
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Tips
 Postgres came up with another authentication that we can use to replace md5 called scram-sha-256. This is the most secure cryptographic hashed function which prevents password sniffing and supports storing passwords.
 
 How we can check which encryption method we are using?
