@@ -104,20 +104,15 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 `docker-compose.yml`
 
-> **version: '3'**
->
-> **services:**
->
->   **api:**
->
->     **image: my-docker-image**
->
->     **ports:**
->
->       **- "port:port"**
->
->     **restart: unless-stopped**
-
+~~~
+version: '3'
+  services:
+    api:
+      image: my-docker-image
+      ports:
+        - "port:port"
+      restart: unless-stopped
+~~~
 
 ***
 
@@ -154,11 +149,11 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 **Με περιεχόμενο:**
 
+~~~
 #site1(..site2..)/Dockerfile
-
 FROM nginx:latest
-
 COPY . /usr/share/nginx/html
+~~~
 
 **Αυτά τα Dockerfile θα αντιγράψουν τα περιεχόμενα των φακέλων site1 και site2 μέσα στον Nginx για να τα δημοσιεύσει.**
 
@@ -174,15 +169,17 @@ COPY . /usr/share/nginx/html
 
 Site1:
 
-`cd ~/site1`
-
-`docker build -t site1-image .`
+~~~
+cd ~/site1
+docker build -t site1-image .
+~~~
 
 Site2:
 
-`cd ~/site2`
-
-`docker build -t site2-image .`
+~~~
+cd ~/site2
+docker build -t site2-image .
+~~~
 
 ## **Ρύθμιση Reverse Proxy με Nginx**
 
@@ -197,7 +194,7 @@ Site2:
 `sudo nano /etc/nginx/sites-available/default`
 
 Προσθέτουμε τις παρακάτω γραμμές για τα site:
-
+~~~
 server {
     listen 80;
     server_name site1.ubser04.gr;
@@ -223,7 +220,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
-
+~~~
 **Έλεγχος του Nginx configuration:**
 
 `sudo nginx -t`
@@ -248,24 +245,26 @@ server {
 
 **Έχει περιεχόμενο:**
 
+~~~
 services:
-site1:
-image: site1-image
-container_name: site1-container
-restart: always
-ports:
-- "8081:80"
-volumes:
-- /home/sites_docker/site1:/usr/share/nginx/html
+  site1:
+    image: site1-image
+    container_name: site1-container
+    restart: always
+    ports:
+      - "8081:80"
+    volumes:
+      - /home/sites_docker/site1:/usr/share/nginx/html
 
-site2:
-image: site2-image
-container_name: site2-container
-restart: always
-ports:
-- "8082:80"
-volumes:
-- /home/sites_docker/site2:/usr/share/nginx/html
+  site2:
+    image: site2-image
+    container_name: site2-container
+    restart: always
+    ports:
+      - "8082:80"
+    volumes:
+      - /home/sites_docker/site2:/usr/share/nginx/html
+~~~
 
 **Τι κάνει το κάθε κομμάτι:**
 
