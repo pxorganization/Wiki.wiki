@@ -2,6 +2,8 @@
 
 Πρέπει να δημιουργήσουμε ένα Docker Compose αρχείο που περιλαμβάνει την τελευταία έκδοση του PostgreSQL και volumes για την αποθήκευση των δεδομένων:
 
+`docker-compose.yml`
+
 ~~~
 services:
   postgres:
@@ -24,6 +26,8 @@ volumes:
 ~~~
 
 Δημιουργούμε ένα volume (pgdata) για να αποθηκεύουμε μόνιμα τα δεδομένα της βάσης στον φάκελο `/var/lib/postgresql/data`
+
+Τρέχουμε `docker-compose up -d` στον φάκελο που φτιάξαμε το αρχείο.
 
 ***
 
