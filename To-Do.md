@@ -26,7 +26,9 @@ ________________________________________________________________________________
 
 * Nodemon is a tool that helps develop node.js based applications by automatically restarting the node application when file changes in the directory are detected.
 
-`npm install nodemon --save-dev`
+`npm install nodemon -g`
+
+`nodemon app.js`
 
 * Express is a web application framework for Node.js that is designed for building web applications and API’s.
 * EJS is a simple templating language that lets you generate HTML markup with plain JavaScript. PUG is another good alternative that you can use.
