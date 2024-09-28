@@ -19,7 +19,13 @@ node -v - This command will show you the version of the currently installed Node
 
 sudo apt install npm - This will install NPM on the server. We recommend you install it now, even if you may not need it immediately.
 
+Για να δουλεψει το .env αρχειο θελουμε το
 
+npm install dotenv
+
+Δημιουργια αρχειου .gitignore
+
+γραφουμε μεσα .env για να το παραληψει
 
 _________________________________________________________________________________________________________
 
