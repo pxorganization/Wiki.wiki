@@ -21,7 +21,8 @@ sudo apt install npm - This will install NPM on the server. We recommend you ins
 
 Για να δουλεψει το .env αρχειο θελουμε το
 
-npm install dotenv
+`npm install dotenv` KAI `const dotenv = require('dotenv');`
+`dotenv.config();`
 
 Δημιουργια αρχειου .gitignore
 
