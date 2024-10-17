@@ -28,17 +28,56 @@
 
 `npm install express`
 
+**Η ιδέα σε ένα εντελώς αυτόνομο web app με το expressjs είναι να οριστούν τα paths για την κάθε σελίδα και αρχείο στο main αρχείο.**
 
+Πχ σαν σχέδιο:
+~~~
+my-web-app/
+├── public/
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── views/
+│   ├── index.html
+│   ├── about.html
+└── app.js
+~~~
 
+Στο index.js αρχείο μας ορίζουμε τα routes.
 
-Για να δουλεψει το .env αρχειο θελουμε το
+~~~
+const express = require('express');
+const path = require('path');
+const app = express();
+const PORT = 3000;
 
-`npm install dotenv` KAI `const dotenv = require('dotenv');`
-`dotenv.config();`
+// Ορισμός του φακέλου με τα στατικά αρχεία
+app.use(express.static(path.join(__dirname, 'public')));
 
-Δημιουργια αρχειου .gitignore
+// Ορισμός των routes για τις σελίδες
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'index.html'));
+});
 
-γραφουμε μεσα .env για να το παραληψει
+app.get('/about', (req, res) => {
+    res.sendFile(path.join(__dirname, 'views', 'about.html'));
+});
+
+//Πχ συνέχεια του κώδικα
+// API endpoint για λήψη δεδομένων
+app.get('/api/data', (req, res) => {
+    const data = {
+        message: 'Hello from the API',
+        timestamp: new Date(),
+    };
+    res.json(data);
+});
+
+// Εκκίνηση του server
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+~~~
 
 ***
 
@@ -113,3 +152,42 @@ app.on('window-all-closed', () => {
 > Στο package.json θα πρέπει να προσθέσουμε author και description για να μπορεί να πακεταριστεί.
 
 `npm run make` - Δημιουργεί τον φάκελο out που βρίσκεται η εφαρμογή και το .exe.
+
+### Διάφορες χρήσιμες βιβλιοθήκες
+
+**dotenv**
+
+Δημιουργία enviroment variables που να μην είναι εμφανείς στον κώδικα μας και στο deploy.
+
+Δημιουργούμε ένα αρχείο .env.
+
+Για να δουλέψει το .env αρχείο στον κώδικα μας πρέπει να εγκαταστήσουμε την βιβλιοθήκη:
+
+`npm install dotenv`
+
+Μέσα στον κώδικα μας πρέπει να συμπεριλάβουμε την αρχικοποίηση.
+
+~~~
+`const dotenv = require('dotenv');`
+`dotenv.config();`
+~~~
+
+Μέσα στο αρχείο μπορούμε να γράφουμε τώρα τις μεταβλητές μας πχ:
+
+~~~
+PORT=1234
+API_KEY=123456789
+~~~
+
+Στον κώδικα μας οι μεταβλητές αυτές είναι διαθέσιμες:
+
+~~~
+process.env.PORT
+process.env.API_KEY
+~~~
+
+**Δημιουργία αρχείου .gitignore**
+
+Το αρχείο .gitignore ορίζει ποια αρχεία θα παραληφθούν από τα push μέσω του GIT.
+
+Γράφουμε απλά μέσα πχ .env για να το παραλήψει.
