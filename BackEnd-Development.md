@@ -1,4 +1,6 @@
-### Node.JS και Express.JS 
+### Node.JS 
+
+**Ο κώδικας Node.js που τρέχει στον σέρβερ δεν είναι ορατός στους χρήστες. Οι χρήστες αλληλοεπιδρούν μόνο με την απόκριση που παράγει ο σέρβερ, όπως HTML, CSS, JavaScript ή JSON, όταν κάνουν αιτήσεις. Ο ίδιος ο κώδικας παραμένει στον σέρβερ και δεν αποστέλλεται ποτέ στους χρήστες.**
 
 `sudo apt install nodejs` - Εγκατάσταση του Node.js;
 
@@ -14,10 +16,17 @@
 
 `nodemon app.js` - Τρέχουμε το αρχείο που θέλουμε με το nodemon μπροστά.
 
+**Όταν θέλουμε να αναπτύξουμε ένα πρόγραμμα ξεκινάμε δημιουργώντας το package.json αρχείο που περιέχει όλες τις εξαρτήσεις μας.**
 
+`npm init` - Δημιουργία και αρχικοποίηση.
 
+***
 
+### Express.JS
 
+> Η express είναι ένα framework για το nodejs που έχει σχεδιαστεί για να αναπτύσσονται web εφαρμογές και APIs.
+
+`npm install express`
 
 
 
@@ -31,16 +40,76 @@
 
 γραφουμε μεσα .env για να το παραληψει
 
-_________________________________________________________________________________________________________
+***
 
+### Electron JS
 
+**Το Electron είναι ένα framework που μας επιτρέπει να δημιουργούμε Desktop apps χρησιμοποιώντας το Node.js και το Chromium (μηχανή περιήγησης).**
 
+**Το desktop app με το Electron δεν απαιτεί σύνδεση στο διαδίκτυο για να λειτουργήσει, εκτός αν η λογική της εφαρμογής εξαρτάται από διαδικτυακές υπηρεσίες ή API.**
 
-* Express is a web application framework for Node.js that is designed for building web applications and API’s.
-* EJS is a simple templating language that lets you generate HTML markup with plain JavaScript. PUG is another good alternative that you can use.
+Πώς δουλεύει το Electron:
 
-`npm install express ejs`
+> Node.js: Χρησιμοποιείται για τη λογική της εφαρμογής και την αλληλεπίδραση με το σύστημα του χρήστη.
+>
+> Chromium: Χρησιμοποιείται για την εμφάνιση της διεπαφής χρήστη (UI), ώστε να μπορούμε να δημιουργήσουμε με HTML και CSS.
 
-* Run your project by simply doing.
+`npm install electron` -  Εγκατάσταση electron.
 
-`npm start`
+**Η εφαρμογή μας θα πρέπει να αποτελείται από ένα βασικό αρχείο το index.js ή main.js η app.js όπου εκεί θα βρίσκεται ο βασικός κώδικας μας.**
+
+Το αρχείο index.js θα δημιουργήσει το κύριο παράθυρο της εφαρμογής και θα εκκινεί με το index.html:
+
+~~~
+const { app, BrowserWindow, ipcMain } = require('electron');
+const path = require('path');
+
+function createWindow() {
+  const mainWindow = new BrowserWindow({
+    width: 800,
+    height: 600,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      nodeIntegration: true,
+      contextIsolation: false
+    }
+  });
+
+  mainWindow.loadFile('index.html');
+}
+
+app.whenReady().then(() => {
+  createWindow();
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});
+~~~
+
+Για να τρέξουμε την εφαρμογή πρέπει στο αρχείο package.json να προσθέσουμε που θα εκκινήσει.
+
+~~~
+"scripts": {
+  "start": "electron ."
+}
+~~~
+
+`npm start` - Τρέχουμε το desktop application
+
+#### Export και packaging
+
+**Εγκατάσταση του Electron Forge Το Electron Forge είναι ένα εργαλείο που αναλαμβάνει τη διαδικασία πακεταρίσματος της εφαρμογής**
+
+~~~
+`npm install --save-dev @electron-forge/cli`
+`npx electron-forge import`
+~~~
+
+> Στο package.json θα πρέπει να προσθέσουμε author και description για να μπορεί να πακεταριστεί.
+
+`npm run make` - Δημιουργεί τον φάκελο out που βρίσκεται η εφαρμογή και το .exe.
