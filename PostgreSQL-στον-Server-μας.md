@@ -39,3 +39,24 @@ How we can check which encryption method we are using?
 `show password_encryption ;`
 
 **Για δημιουργια id φροντίζουμε να έχει: NOT NULL, SERIAL , PRIMARY KEY**
+
+~~~
+users table:
+id (primary key)
+username
+άλλα πεδία...
+
+api_keys table:
+id (primary key)
+user_id (foreign key που αναφέρεται στον πίνακα users στο id)
+api_key
+created_at
+expires_at
+
+Για να επιλέξεις τον χρήστη με το id = 3 και να εκτυπώσεις το API key του, μπορείς να χρησιμοποιήσεις το παρακάτω query:
+
+SELECT users.id, users.email, apikeys.api_key, apikeys.created_at
+FROM users
+JOIN apikeys ON users.id = apikeys.user_id
+WHERE users.id = 3;
+~~~
