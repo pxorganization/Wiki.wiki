@@ -93,7 +93,9 @@ networks:
 
 Use the following command to access the container:
 
-`docker exec -it kafka1 bash`
+```
+docker exec -it kafka1 bash
+```
 
 We can navigate through the container for kafka on path:
 
@@ -101,15 +103,21 @@ We can navigate through the container for kafka on path:
 
 To create a topic we can use the following command:
 
-`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic basedata --partitions 3 --replication-factor 1`
+```
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic basedata --partitions 3 --replication-factor 1
+```
 
 **This topic will have 5 partitions and 3 replicas of each partition. (We set these values and to `docker-compose.yml`)**
 
 To show us the current topics, use:
 
-`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --list`
+```
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --list
+```
 
 To delete a topic use:
 
-`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --delete --topic basedata`
+```
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --delete --topic basedata
+```
 
