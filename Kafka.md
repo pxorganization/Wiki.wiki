@@ -1,8 +1,13 @@
 # Kafka
 
 **Steps for implementation:**
-- Create a folder 
-- docker-compose.yml file for 3 brokers
+- Create a new folder.
+- Create a `docker-compose.yml` file.
+
+We will create 3 brokers in this case.
+- kafka1 - PORT 9092
+- kafka2 - PORT 9093
+- kafka3 - PORT 9094
 
 **We need a uuid key to use as CLUSTER_ID. Cluster ID must be the same for all brokers in order to communicate each other.**
 - Replace the ID in `KAFKA_CLUSTER_ID`
@@ -83,3 +88,26 @@ networks:
   kafka-net:
     driver: bridge
 ```
+
+Use the following command to access the container:
+
+`docker exec -it kafka1 bash`
+
+We can navigate through the container for kafka on path:
+
+`/opt/kafka/bin/kafka-topics.sh`
+
+To create a topic we can use the following command:
+
+`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic basedata --partitions 3 --replication-factor 1`
+
+**This topic will have 5 partitions and 3 replicas of each partition. (We set these values and to `docker-compose.yml`)**
+
+To show us the current topics, use:
+
+`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --list`
+
+To delete a topic use:
+
+`/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --delete --topic basedata`
+
