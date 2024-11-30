@@ -1,6 +1,8 @@
 # Kafka
 
-**Steps for implementation:**
+**We dont use Zookeeper!**
+
+Steps for implementation:
 - Create a new folder.
 - Create a `docker-compose.yml` file.
 
