@@ -97,6 +97,27 @@ Use the following command to access the container:
 docker exec -it kafka1 bash
 ```
 
+To access it with root privileges use:
+
+```
+docker exec -u 0 -it kafka1 bash
+```
+**The image is `Alpine Linux v3.20`**
+
+- Update
+```
+apk update
+```
+
+- Install sudo 
+```
+apk add sudo
+```
+- Install nano
+```
+apk add nano
+```
+
 We can navigate through the container for kafka on path:
 
 `/opt/kafka/bin/kafka-topics.sh`
