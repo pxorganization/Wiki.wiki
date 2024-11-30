@@ -1,8 +1,14 @@
 # Kafka
 
+**Steps for implementation:**
 - Create a folder 
 - docker-compose.yml file for 3 brokers
-- KAFKA_CLUSTER_ID: xTd1fKalQSaZfrYuTOBgHw
+
+**We need a uuid key to use as CLUSTER_ID. Cluster ID must be the same for all brokers in order to communicate each other.**
+- Replace the ID in `KAFKA_CLUSTER_ID`
+- `KAFKA_CLUSTER_ID: xTd1fKalQSaZfrYuTOBgHw`
+
+
 ```
 version: '3'
 
