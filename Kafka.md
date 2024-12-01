@@ -146,3 +146,25 @@ To delete a topic use:
 /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --topic basedata --delete
 ```
 
+## In Producer Side
+
+**We have access through the path `/opt/kafka/bin/kafka-console-producer.sh`**
+
+Just to write a manually message and test.
+
+```
+/opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka1:9092 --topic basedata
+```
+
+If we want to change for example acks mode and send to brokers acked messages for test:
+
+```
+/opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka1:9092 --topic basedata --producer-property acks=all
+```
+
+If we want to use keys for message ordering to write some values to a specific broker:
+
+```
+/opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka1:9092 --topic basedata --property parse.key=true --property key.separator=:
+```
+
