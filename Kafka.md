@@ -1,6 +1,10 @@
-# Kafka
+# Kafka Set Up in container no native download
 
 **We dont use Zookeeper!**
+- Its not nessesary since kafka version 3.3
+- We use Kafka raft mode to manage the brokers ect.
+
+ToDO: use [Conduktor](https://conduktor.io/) for UI to our cluster.
 
 Steps for implementation:
 - Create a new folder.
@@ -128,7 +132,7 @@ To create a topic we can use the following command:
 /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic basedata --partitions 3 --replication-factor 1
 ```
 
-**This topic will have 5 partitions and 3 replicas of each partition. (We set these values and to `docker-compose.yml`)**
+**This topic will have 5 partitions and 3 replicas of each partition (Because we have 3 brokers). (We set these values and to `docker-compose.yml`)**
 
 To show us the current topics, use:
 
@@ -139,6 +143,6 @@ To show us the current topics, use:
 To delete a topic use:
 
 ```
-/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --delete --topic basedata
+/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --topic basedata --delete
 ```
 
