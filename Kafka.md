@@ -184,6 +184,6 @@ To read the messages from the beginning (Like a history when it runs again after
 
 To read message from the beginning included keys:
 ```
-/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata --formatter kafka.tools.DefaultMessageFormatter --property print.timestamp=true --property print.key=true --property print.value=true --property print.partition=true --from-beginning
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata --formatter org.apache.kafka.tools.consumer.DefaultMessageFormatter --property print.timestamp=true --property print.key=true --property print.value=true --property print.partition=true --from-beginning
 ```
 
