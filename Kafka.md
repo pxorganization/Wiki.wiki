@@ -146,7 +146,7 @@ To delete a topic use:
 /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka1:9092 --topic basedata --delete
 ```
 
-## In Producer Side
+## Producer CLI Side
 
 **We have access through the path `/opt/kafka/bin/kafka-console-producer.sh`**
 
@@ -166,5 +166,19 @@ If we want to use keys for message ordering to write some values to a specific b
 
 ```
 /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server kafka1:9092 --topic basedata --property parse.key=true --property key.separator=:
+```
+
+## Consumer CLI Side
+
+**We have access through the path `/opt/kafka/bin/kafka-console-consumer.sh`**
+
+To read from a topic:
+```
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata
+```
+
+To read the messages from the beginning (Like a history when it runs again after a pre-communication):
+```
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata --from--beginning
 ```
 
