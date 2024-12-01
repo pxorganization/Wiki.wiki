@@ -4,7 +4,10 @@
 - Its not nessesary since kafka version 3.3
 - We use Kafka raft mode to manage the brokers ect.
 
-ToDO: use [Conduktor](https://conduktor.io/) for UI to our cluster.
+ToDO: 
+- use [Conduktor](https://conduktor.io/) for UI to our cluster.
+- Change path `/opt/kafka/bin/` to ENV
+
 
 Steps for implementation:
 - Create a new folder.
@@ -187,5 +190,15 @@ To read message from the beginning included keys:
 /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata --formatter org.apache.kafka.tools.consumer.DefaultMessageFormatter --property print.timestamp=true --property print.key=true --property print.value=true --property print.partition=true --from-beginning
 ```
 
-## Consumer Groups CLI Side
+Create groups:
+```
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 --topic basedata --group firstapp
+```
 
+## Consumer Groups CLI Side
+```
+/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --describe --group firsttapp
+```
+```
+/opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka1:9092 --list
+```
