@@ -2,6 +2,7 @@
 
 **We dont use Zookeeper!**
 - Its not nessesary since kafka version 3.3
+- From version 4.0 and later zookeeper will not supported
 - We use Kafka raft mode to manage the brokers ect.
 - Via same broker and controller, even if it's a single broker
 
