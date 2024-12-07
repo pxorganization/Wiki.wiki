@@ -69,7 +69,13 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 * **Εκκίνηση container:** `docker start <container_name_or_id>`
 
+* **Επανεκκίνηση container:** `docker restart <container_name_or_id>`
+
 * **Σταμάτημα container:** `docker stop <container_name_or_id>`
+
+* **Επανεκκίνηση όλων των container:** `docker restart $(docker ps -a -q)`
+
+
 
 * **Διαγραφή container:** `docker rm <container_name_or_id>`
 
