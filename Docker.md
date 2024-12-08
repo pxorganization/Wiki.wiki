@@ -9,40 +9,40 @@
 ***
 
 
-> **Με τα containers, μπορείς να διαχειρίζεσαι πόσους πόρους χρησιμοποιεί κάθε εφαρμογή (π.χ., CPU, RAM).**
->
-> **Αν χρειαστείς να επεκτείνεις τη λειτουργία των εφαρμογών (π.χ., περισσότερες ιστοσελίδες ή μεγαλύτερη βάση δεδομένων), μπορείς απλά να προσθέσεις νέα containers.**
->
-> **Μπορείς να έχεις έτοιμες τις ρυθμίσεις και τα αρχεία που χρειάζεσαι για κάθε εφαρμογή, και να τις αναπτύσσεις σε οποιοδήποτε περιβάλλον με τα ίδια containers.**
+ **Με τα containers, μπορείς να διαχειρίζεσαι πόσους πόρους χρησιμοποιεί κάθε εφαρμογή (π.χ., CPU, RAM).**
+
+ **Αν χρειαστείς να επεκτείνεις τη λειτουργία των εφαρμογών (π.χ., περισσότερες ιστοσελίδες ή μεγαλύτερη βάση δεδομένων), μπορείς απλά να προσθέσεις νέα containers.**
+
+ **Μπορείς να έχεις έτοιμες τις ρυθμίσεις και τα αρχεία που χρειάζεσαι για κάθε εφαρμογή, και να τις αναπτύσσεις σε οποιοδήποτε περιβάλλον με τα ίδια containers.**
 
 
 ***
 
 
 **Πρώτα φροντίζουμε να είναι ενημερωμένο το σύστημα μας:**
-
-`sudo apt-get update `
-
+```
+sudo apt-get update 
+```
 **Εγκατάσταση της υπηρεσίας του Docker:**
-
-`sudo apt-get install -y docker.io`
-
+```
+sudo apt-get install -y docker.io
+```
 **Ορισμός του Docker ώστε να ξεκινά αυτόματα κάθε φορά που ανοίγει ο Server:**
-
-`sudo systemctl enable docker`
-
+```
+sudo systemctl enable docker
+```
 **Μπορούμε να δούμε την κατάσταση του Docker ότι λειτουργεί και τρέχει σωστά:**
-
-`sudo systemctl status docker`
-
+```
+sudo systemctl status docker
+```
 **Προσθήκη του χρήστη στην ομάδα docker, ώστε να μπορεί να εκτελεί εντολές Docker χωρίς το sudo:**
-
-`sudo usermod -aG docker $USER`
-
+```
+sudo usermod -aG docker $USER
+```
 **Καλό είναι να γίνει και ένα restart του Server:**
-
-`sudo reboot`  
-
+```
+sudo reboot  
+```
 
 ***
 
@@ -67,24 +67,37 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 
 ***
 
-* **Εκκίνηση container:** `docker start <container_name_or_id>`
+* **Εκκίνηση container:** 
+```
+docker start <container_name_or_id>
+```
 
-* **Επανεκκίνηση container:** `docker restart <container_name_or_id>`
+* **Επανεκκίνηση container:** 
+```
+docker restart <container_name_or_id>
+```
+* **Σταμάτημα container:** 
+```
+docker stop <container_name_or_id>
+```
+* **Επανεκκίνηση όλων των container:** 
+```
+docker restart $(docker ps -a -q)
+```
 
-* **Σταμάτημα container:** `docker stop <container_name_or_id>`
 
-* **Επανεκκίνηση όλων των container:** `docker restart $(docker ps -a -q)`
-
-
-
-* **Διαγραφή container:** `docker rm <container_name_or_id>`
-
-* **Διαγραφή εικόνας:** `docker rmi <image_name_or_id>`
-
+* **Διαγραφή container:** 
+```
+docker rm <container_name_or_id>
+```
+* **Διαγραφή εικόνας:** 
+```
+docker rmi <image_name_or_id>
+```
 **Μπορείς να παρακολουθείς τη χρήση πόρων (CPU, μνήμη, δίσκο) από τα containers σου με την εντολή:**
-
-`docker stats`
-
+```
+docker stats
+```
 
 ***
 
@@ -99,12 +112,13 @@ Docker Hub: [https://hub.docker.com/](https://hub.docker.com/)
 > **unless-stopped: Το container θα επανεκκινείται πάντα εκτός αν το σταματήσεις χειροκίνητα.**
 
 **Ρύθμιση αυτόματης επανεκκίνησης**
-
-`docker run -d --restart unless-stopped -p port:port --name my-docker-name my-docker-image`
-
+```
+docker run -d --restart unless-stopped -p port:port --name my-docker-name my-docker-image
+```
 **Αν θέλουμε να το εφαρμόσουμε σε ένα ήδη ενεργό container**
-
-`docker update --restart unless-stopped <container_name_or_id>`
+```
+docker update --restart unless-stopped <container_name_or_id>
+```
 
 **Docker Compose και αυτόματη επανεκκίνηση**
 
@@ -125,18 +139,20 @@ version: '3'
 ### **Χρήση της εντολής docker exec για να μπούμε στο container**
 
 `-it` **σημαίνει interactive mode και επιτρέπει την αλληλεπίδραση με το terminal του container**
-
-`docker exec -it <container_name_or_id> /bin/bash`
-
+```
+docker exec -it <container_name_or_id> /bin/bash
+```
 **ή**
-
-`docker exec -it <container_name_or_id> /bin/sh`
+```
+docker exec -it <container_name_or_id> /bin/sh
+```
 
 > **Χρηση εντολών terminal κανονικά**
 
 **Για έξοδο:**
-
-`exit`
+```
+exit
+```
 
 ***
 
