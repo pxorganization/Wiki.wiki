@@ -153,3 +153,5 @@ Create groups:
 ```
 /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server broker:9092 --list
 ```
+
+[Compression tests by cloudflare](https://blog.cloudflare.com/squeezing-the-firehose/)
