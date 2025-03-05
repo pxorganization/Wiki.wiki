@@ -2,8 +2,6 @@
 
 This project is an online booking system for restaurant tables. It allows users to reserve tables by selecting a date, time, and table from a restaurant map, and then completing a form to finalize the reservation. Managers can view and manage reservations, including filtering, updating, and canceling them. The system also generates a ticket with a QR code for users to present at the restaurant entrance and complete their reservation.
 
----
-
 ## Features
 
 ### **User Side**
@@ -26,7 +24,6 @@ This project is an online booking system for restaurant tables. It allows users 
 5. **Real-Time Updates**: The restaurant map and reservation list are updated in real-time.
 6. **Manage Users**: Managers can change user details, such as roles.
 
----
 
 ## Technologies Used
 
@@ -34,8 +31,6 @@ This project is an online booking system for restaurant tables. It allows users 
 - **Backend**: Java Spring Boot
 - **Database**: PostgreSQL
 - **Services**: Gmail API, GitHub OAuth
-
----
 
 # How to Run
 
@@ -119,7 +114,5 @@ docker-compose down
 ### Disclaimer
 
 This project is protected by copyright and is not available for public use. All rights are reserved. Please see the `LICENSE` file for more information.
-
----
 
 `Developed by Christos Ioannidis - Panagiotis Mavrikos`
